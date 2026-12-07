@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kana-dojo.pages.dev/sitemap.xml
