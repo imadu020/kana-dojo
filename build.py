@@ -84,14 +84,19 @@ def head(title,desc,path,ld_extra="",noindex=False):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
 <body>
 <header class="site-head"><div class="head-in">
-<a class="brand" href="/"><span class="logo-mark">か</span>Kana<span>Dojo</span></a>
+<a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Kana<span>Dojo</span></a>
 <nav>{''.join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</nav>
 </div></header>
 <main>
@@ -270,10 +275,13 @@ def make_og():
     try:
         from PIL import Image, ImageDraw, ImageFont
         img=Image.new("RGB",(1200,630),(0,191,165)); d=ImageDraw.Draw(img)
-        fp="/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
-        big=ImageFont.truetype(fp,300); mid=ImageFont.truetype(fp,64)
-        d.text((70,90),"あ ア",font=big,fill=(255,255,255))
-        d.text((74,440),"KanaDojo — learn hiragana & katakana",font=mid,fill=(255,255,255))
+        mark=Image.open(os.path.join(ROOT,"assets","img","icon-512.png")).convert("RGBA").resize((340,340))
+        img.paste(mark,(80,145),mark)
+        fb="/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
+        fr="/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+        d.text((470,215),"KanaDojo",font=ImageFont.truetype(fb,110),fill=(255,255,255))
+        d.text((474,350),"Learn hiragana & katakana",font=ImageFont.truetype(fr,52),fill=(255,255,255))
+        d.text((474,420),"208 kana · adaptive spaced repetition",font=ImageFont.truetype(fr,40),fill=(224,255,250))
         img.save(os.path.join(ROOT,"assets","og.png"))
     except Exception as e:
         print("og.png skipped:",e)
