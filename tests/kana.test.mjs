@@ -129,7 +129,7 @@ test("streak logic: consecutive days increment, gaps reset, same day no double c
 
 test("built pages carry fleet essentials", () => {
   const idx = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(idx.includes("https://kana-dojo.pages.dev/"), "canonical BASE");
+  assert.ok(idx.includes("https://kana-dojo-o4u.pages.dev/"), "canonical BASE");
   assert.ok(idx.includes("#00BFA5") || fs.readFileSync(new URL("../assets/css/style.css", import.meta.url),"utf8").includes("#00BFA5"), "hard colour");
   assert.ok(idx.includes('data-slot="page-top"') && idx.includes('data-slot="in-content"') && idx.includes('data-slot="page-bottom"'), "ad slots");
   assert.ok(idx.includes("webmintpk.pages.dev"), "WebMint hub link");

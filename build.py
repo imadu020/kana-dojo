@@ -5,7 +5,7 @@ Dataset: 46 basic + 25 dakuten/handakuten + 33 yoon per script = 104 per
 script, 208 total. Romaji is Hepburn. Progress lives in localStorage only."""
 import json, os, secrets
 
-BASE = "https://kana-dojo.pages.dev"
+BASE = "https://kana-dojo-o4u.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CHECKED = "7 December 2026"
 LIMIT = "KanaDojo teaches the two syllabaries — the first step of Japanese, not the whole language."

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kana-dojo.pages.dev/sitemap.xml
+Sitemap: https://kana-dojo-o4u.pages.dev/sitemap.xml
