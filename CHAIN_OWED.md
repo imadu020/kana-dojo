@@ -1,25 +1,30 @@
-# Launch chain owed — KanaDojo (built 7 Dec 2026, repo-complete, NOT live)
+# Launch chain — KanaDojo (built 7 Dec 2026)
 
-Assumed live URL: https://kana-dojo.pages.dev — all steps need the owner's
-signed-in Chrome / fleet accounts, per the standard fleet chain. Nothing
-here blocks the build; the site is complete and verified locally
-(data + SRS tests 10/10).
+**LIVE 8 Dec 2026** at https://kana-dojo-o4u.pages.dev (suffixed URL —
+the plain name was taken; `BASE` in build.py fixed to the suffixed
+domain in commit ab019c5, rebuilt, tests 10/10) — repo pushed, Pages
+deployed, live-verified, IndexNow accepted.
 
-1. **GitHub repo** `imadu020/kana-dojo` — create in the cloud browser
-   (the fleet PAT cannot create repos), then push this repo (branch `main`).
-2. **Cloudflare Pages** project `kana-dojo` (production branch `main`,
-   framework None, build command EMPTY, output `/`) → confirms the live
-   URL https://kana-dojo.pages.dev. If the name is taken and a suffixed
-   URL is issued instead, update `BASE` in build.py, rebuild, re-push.
-3. **IndexNow** — ping all sitemap URLs once live (key
-   `877779630d204f2519820309eb945a42`, key file already at repo root).
+## Done
+1. ✅ **GitHub repo** `imadu020/kana-dojo` — created in the launch
+   sitting; branch `main` pushed (ab019c5), ls-remote verified.
+2. ✅ **Cloudflare Pages** project `kana-dojo` (production branch `main`,
+   framework None, build command EMPTY, output `/`) — assigned live URL
+   https://kana-dojo-o4u.pages.dev. Homepage, /hiragana-chart/ and
+   sitemap.xml verified serving real content with canonicals on the
+   suffixed domain.
+3. ✅ **IndexNow** — submitted homepage + all sitemap URLs 8 Dec 2026
+   (key `877779630d204f2519820309eb945a42`, key file at repo root);
+   API returned HTTP 202 Accepted.
+
+## Still owed (owner's signed-in Chrome / fleet accounts)
 4. **GSC** — create property, verify, submit sitemap.
 5. **Bing** — add + verify, submit sitemap.
 6. **GA4** — create a property in account "Imad's Websites" (417567704),
    then add the gtag block to `head()` in build.py (fleet pattern),
    rebuild, push.
-7. **Adsterra** — register the site under its real live domain (adult OFF;
-   NO popunder/social bar) and collect:
+7. **Adsterra** — register the site under https://kana-dojo-o4u.pages.dev
+   (adult OFF; NO popunder/social bar) and collect:
    - 728×90 banner invoke key → `page-top` slot
    - 300×250 banner invoke key → `in-content` slot
    - Native banner invoke key + container id → `page-bottom` slot
