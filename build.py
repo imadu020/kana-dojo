@@ -3,7 +3,7 @@
 Static build, fleet pattern. Colour #00BFA5 on white. Built 7 December 2026.
 Dataset: 46 basic + 25 dakuten/handakuten + 33 yoon per script = 104 per
 script, 208 total. Romaji is Hepburn. Progress lives in localStorage only."""
-import json, os, secrets
+import json, os, re, secrets
 
 BASE = "https://kana-dojo-o4u.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -60,7 +60,12 @@ def entries():
 ENTRIES = entries()
 COUNTS = {k: sum(1 for e in ENTRIES if e["kind"]==k)//2 for k in ("basic","dakuten","yoon")}
 
-NAV = [("Drill","/"),("Sprint","/sprint/"),("Dashboard","/dashboard/"),("Hiragana Chart","/hiragana-chart/"),("Katakana Chart","/katakana-chart/"),("Guide","/guide/"),("About","/about/")]
+NAV = [("Drill","/"),("Sprint","/sprint/"),("Dashboard","/dashboard/"),("Charts","/charts/"),("Hiragana Chart","/hiragana-chart/"),("Katakana Chart","/katakana-chart/"),("Guide","/guide/"),("About","/about/")]
+
+# Wrap runs of Japanese characters in lang="ja" spans (HTML rendering only —
+# never applied to the JSON-LD copies of the same text).
+JA_RE = re.compile(r'[぀-ヿ㐀-鿿]+')
+def ja(s): return JA_RE.sub(lambda m: f'<span lang="ja">{m.group(0)}</span>', s)
 
 def head(title,desc,path,ld_extra="",noindex=False):
     url=BASE+path
@@ -74,6 +79,7 @@ def head(title,desc,path,ld_extra="",noindex=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="#00BFA5">
 {robots}{canon}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KanaDojo">
@@ -82,6 +88,7 @@ def head(title,desc,path,ld_extra="",noindex=False):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -119,9 +126,10 @@ def foot():
 <footer class="site-foot"><div class="site-foot-in">
 <p><strong>KanaDojo</strong> — learn hiragana &amp; katakana with a trainer that skips what you already know. Data checked {CHECKED}.</p>
 <p class="foot-note">{LIMIT} Progress is stored only in your browser (localStorage) — no account, nothing uploaded.</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/tts.js" defer></script>
 <script src="/assets/js/kana-data.js" defer></script>
 <script src="/assets/js/srs.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
@@ -131,7 +139,7 @@ def foot():
 def faq_ld(faqs):
     data={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faqs]}
     return '<script type="application/ld+json">'+json.dumps(data)+'</script>'
-def faq_html(faqs): return "".join(f"<h3>{q}</h3><p>{a}</p>" for q,a in faqs)
+def faq_html(faqs): return "".join(f"<h3>{ja(q)}</h3><p>{ja(a)}</p>" for q,a in faqs)
 def app_ld(name,path):
     data={"@context":"https://schema.org","@type":"WebApplication","name":name,"url":BASE+path,"applicationCategory":"EducationalApplication","operatingSystem":"Any (browser)","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
     return '<script type="application/ld+json">'+json.dumps(data)+'</script>'
@@ -139,18 +147,18 @@ def page(title,desc,path,body,ld_extra=""):
     return head(title,desc,path,ld_extra)+body+foot()
 
 def chart_table(rows, script_idx):
-    out='<table class="kana"><tbody>'
+    out='<div class="table-scroll"><table class="kana"><tbody>'
     for row in rows:
         out+="<tr>"
         for cell in row:
             if cell is None: out+="<td></td>"
-            else: out+=f'<td><span class="kk">{cell[script_idx]}</span><span class="rr">{cell[2]}</span></td>'
+            else: out+=f'<td><button type="button" class="kk" lang="ja" data-say="{cell[script_idx]}" aria-label="Hear {cell[script_idx]} ({cell[2]})" title="Hear it">{cell[script_idx]}</button><span class="rr">{cell[2]}</span></td>'
         out+="</tr>"
-    return out+"</tbody></table>"
+    return out+"</tbody></table></div>"
 def chart_sections(script_name, idx):
     return f"""<h2>Basic {script_name} — 46</h2>{chart_table(BASIC_ROWS,idx)}
-<h2>Dakuten &amp; handakuten — 25</h2><p>Two small strokes (dakuten ゛) or a small circle (handakuten ゜) change the sound: か ka → が ga, は ha → ば ba → ぱ pa.</p>{chart_table(DAKUTEN_ROWS,idx)}
-<h2>Yōon combinations — 33</h2><p>An i-row kana plus a small ゃ ゅ ょ (or ャ ュ ョ) makes one blended syllable: き ki + ゃ = きゃ kya.</p>{chart_table(YOON_ROWS,idx)}"""
+<h2>Dakuten &amp; handakuten — 25</h2><p>{ja('Two small strokes (dakuten ゛) or a small circle (handakuten ゜) change the sound: か ka → が ga, は ha → ば ba → ぱ pa.')}</p>{chart_table(DAKUTEN_ROWS,idx)}
+<h2>Yōon combinations — 33</h2><p>{ja('An i-row kana plus a small ゃ ゅ ょ (or ャ ュ ョ) makes one blended syllable: き ki + ゃ = きゃ kya.')}</p>{chart_table(YOON_ROWS,idx)}"""
 
 DRILL = """<div class="tool" data-drill>
   <div class="drill-controls">
@@ -158,12 +166,12 @@ DRILL = """<div class="tool" data-drill>
     <label>Mode <select data-mode><option value="mc">Kana → romaji (multiple choice)</option><option value="typed">Kana → romaji (typed)</option><option value="romaji-kana">Romaji → kana (multiple choice)</option></select></label>
   </div>
   <p class="small" data-drill-stats role="status"></p>
-  <div class="kana-big" data-prompt>あ</div>
+  <div class="kana-big" data-prompt lang="ja">あ</div>
   <div class="choices" data-choices></div>
   <form data-typed hidden><div class="typed-row"><input type="text" data-typed-input autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type the romaji, e.g. shi" aria-label="Type the romaji"><button class="btn" type="submit">Check</button></div></form>
   <p class="msg" data-msg role="status"></p>
   <p><button class="btn ghost" type="button" data-next>Skip →</button> <button class="btn ghost" type="button" data-mixed>Mixed review (both scripts)</button></p>
-  <p class="tool-hint">How the engine works: new kana are introduced gradually. A correct answer promotes a character up a Leitner box and pushes its next review further away (1, 2, 4, 7, then 14 days). A wrong answer drops it to box 0 and it resurfaces in about 10 minutes. Reach the top and answer once more and the character is <strong>mastered — it leaves your rotation</strong>. That is “skips what you know”, made visible on the <a href="/dashboard/">dashboard</a>.</p>
+  <p class="tool-hint">How the engine works: new kana are introduced gradually. A correct answer promotes a character up a Leitner box and pushes its next review further away (same session while it is new at box 0, then 1, 2, 4, 7, then 14 days). A wrong answer drops it to box 0 and it resurfaces in about 10 minutes. Reach the top and answer once more and the character is <strong>mastered — it leaves your rotation</strong>. That is “skips what you know”, made visible on the <a href="/dashboard/">dashboard</a>.</p>
 </div>"""
 
 FAQS=[
@@ -176,8 +184,8 @@ FAQS=[
 ]
 
 PAGES={}
-PAGES["index.html"]=page("KanaDojo — Learn Hiragana & Katakana With an Adaptive Trainer (Free, No Sign-Up)",
- "Free adaptive kana trainer: all 46+46 basic hiragana & katakana, dakuten and yōon, taught with spaced repetition that skips what you know. Charts, mastery dashboard, streaks and a 60-second sprint — no account.",
+PAGES["index.html"]=page("KanaDojo — Learn Hiragana & Katakana Free (Adaptive Trainer)",
+ "Free adaptive kana trainer: all 208 hiragana & katakana with spaced repetition that skips what you know. Charts, dashboard and a 60-second sprint — no account.",
  "/", f"""
 <section class="hero"><p class="kicker">Free · No sign-up · Progress saved in your browser</p>
 <h1>Learn kana — <span>the trainer skips what you already know</span></h1>
@@ -190,7 +198,7 @@ PAGES["index.html"]=page("KanaDojo — Learn Hiragana & Katakana With an Adaptiv
 <div class="step"><strong>1 · Drill</strong>Start above. New kana arrive a few at a time; the engine handles the scheduling.</div>
 <div class="step"><strong>2 · Sprint</strong>The <a href="/sprint/">60-second sprint</a> turns recognition into speed — a stranger can go from zero to a scored sprint in under a minute.</div>
 <div class="step"><strong>3 · Watch mastery grow</strong>The <a href="/dashboard/">dashboard</a> colours every character by its box, so “what you know” is visible at a glance.</div>
-<div class="step"><strong>4 · Use the charts</strong>Full printable <a href="/hiragana-chart/">hiragana</a> and <a href="/katakana-chart/">katakana</a> charts for the wall — the data moat under the drills.</div>
+<div class="step"><strong>4 · Use the charts</strong>Full printable <a href="/hiragana-chart/">hiragana</a> and <a href="/katakana-chart/">katakana</a> charts for the wall — browse both from the <a href="/charts/">charts hub</a>, and tap any kana on a chart to hear it spoken.</div>
 </div></section>
 <section><h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>""", faq_ld(FAQS)+app_ld("KanaDojo","/"))
 
@@ -201,7 +209,7 @@ PAGES["sprint/index.html"]=page("60-Second Kana Sprint — Test Yourself | KanaD
 <p class="lede">One minute, as many kana as you can read. Type each romaji and press Enter. This is the fastest way to find out where you really stand — try it before you drill, then again after.</p></section>
 <div class="tool" data-sprint>
 <p>Time left: <span class="sprint-time" data-sprint-time>60</span>s · Score: <strong data-sprint-score>0 / 0</strong></p>
-<div class="kana-big" data-sprint-prompt>あ</div>
+<div class="kana-big" data-sprint-prompt lang="ja">あ</div>
 <form data-sprint-form><div class="typed-row"><input type="text" data-sprint-input disabled autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="romaji…" aria-label="Type the romaji"><button class="btn" type="submit">Enter</button></div></form>
 <p class="msg" data-sprint-msg role="status"></p>
 <p><button class="btn" type="button" data-sprint-start>Start the 60-second sprint</button></p>
@@ -214,7 +222,8 @@ PAGES["dashboard/index.html"]=page("My Kana Dashboard — Mastery, Streak & Revi
  "/dashboard/", f"""
 <section class="hero"><p class="kicker">Progress · Stored Only In Your Browser</p><h1>My dashboard</h1>
 <p class="lede" data-kd-summary role="status"></p>
-<p class="small">Legend: white = not started · pale yellow = boxes 1–2 · pale teal = boxes 3–4 · teal outline = box 5 · solid teal = <strong>mastered — out of your rotation</strong>. Hover or tap a cell for its box.</p></section>
+<p class="small">Each cell shows a kana and its romaji. The cell's colour is its Leitner box — the same colours on every screen, no tapping or hovering needed:</p>
+<ul class="legend"><li><span class="sw"></span> Not started</li><li><span class="sw b12"></span> Boxes 1–2 — learning</li><li><span class="sw b34"></span> Boxes 3–4 — nearly there</li><li><span class="sw b5"></span> Box 5 — one more correct answer masters it</li><li><span class="sw mastered"></span> <strong>Mastered — out of your rotation</strong></li></ul></section>
 <section><h2>Hiragana mastery — 104 characters</h2><div class="grid" data-mastery-grid="hiragana"></div></section>
 <section><h2>Katakana mastery — 104 characters</h2><div class="grid" data-mastery-grid="katakana"></div></section>
 <div class="ad-slot" data-slot="in-content"></div>
@@ -226,29 +235,29 @@ for slug,name,idx in (("hiragana-chart","Hiragana",0),("katakana-chart","Katakan
      f"The complete {name.lower()} chart: 46 basic characters, 25 dakuten/handakuten and 33 yōon combinations with Hepburn romaji. Printable, free.",
      f"/{slug}/", f"""
 <section class="hero"><p class="kicker">{name} Chart · Printable</p><h1>The full {name.lower()} chart</h1>
-<p class="lede">46 basic + 25 dakuten/handakuten + 33 yōon = 104 characters, with Hepburn romaji under every one. <button class="btn ghost" type="button" onclick="window.print()">Print this chart</button></p></section>
+<p class="lede">46 basic + 25 dakuten/handakuten + 33 yōon = 104 characters, with Hepburn romaji under every one. <strong>Tap any kana to hear it spoken aloud.</strong> <button class="btn ghost" type="button" onclick="window.print()">Print this chart</button></p></section>
 <section>{chart_sections(name.lower(),idx)}</section>
 <div class="ad-slot" data-slot="in-content"></div>
 <section><h2>Charts show you the map — drills teach you the territory</h2><p>A chart alone does not stick. Run the <a href="/">adaptive drill</a> and the same characters are scheduled by what you actually remember.</p></section>""")
 
 PAGES["charts/index.html"]=page("Kana Charts — Hiragana & Katakana | KanaDojo","Both kana charts in one place: hiragana and katakana, basic, dakuten and yōon, printable.","/charts/",
  f"""<section class="hero"><h1>Kana charts</h1><p class="lede">Pick a script — both charts are complete and printable.</p></section>
-<section><div class="cards"><a class="card" href="/hiragana-chart/"><span class="card-title">Hiragana chart</span><span class="card-ex">あ — the rounded script for native words and grammar. 104 characters.</span><span class="card-go">Open →</span></a>
-<a class="card" href="/katakana-chart/"><span class="card-title">Katakana chart</span><span class="card-ex">ア — the angular script for loanwords and names. 104 characters.</span><span class="card-go">Open →</span></a></div></section>""")
+<section><div class="cards"><a class="card" href="/hiragana-chart/"><span class="card-title">Hiragana chart</span><span class="card-ex"><span lang="ja">あ</span> — the rounded script for native words and grammar. 104 characters, tap any kana to hear it.</span><span class="card-go">Open →</span></a>
+<a class="card" href="/katakana-chart/"><span class="card-title">Katakana chart</span><span class="card-ex"><span lang="ja">ア</span> — the angular script for loanwords and names. 104 characters, tap any kana to hear it.</span><span class="card-go">Open →</span></a></div></section>""")
 
 PAGES["guide/index.html"]=page("How Hiragana & Katakana Differ — And a Sane Learning Order | KanaDojo",
  "Hiragana vs katakana explained plainly, which to learn first, and a sane order: basic kana, dakuten, yōon, then words. With the honest limits of kana-only study.",
  "/guide/", f"""
 <section class="hero"><p class="kicker">Learning Guide</p><h1>Two scripts, one sound set — <span>and a sane order to learn them</span></h1></section>
 <section><h2>How the two scripts differ</h2>
-<p>Hiragana and katakana are two ways of writing the <em>same</em> syllables. あ and ア are both “a”; き and キ are both “ki”. Japanese uses them for different jobs:</p>
+<p>Hiragana and katakana are two ways of writing the <em>same</em> syllables. <span lang="ja">あ</span> and <span lang="ja">ア</span> are both “a”; <span lang="ja">き</span> and <span lang="ja">キ</span> are both “ki”. Japanese uses them for different jobs:</p>
 <ul class="notes"><li><strong>Hiragana</strong> — native Japanese words, verb and adjective endings, and grammar particles. It is the first script Japanese children learn, and the one beginners should learn first.</li>
-<li><strong>Katakana</strong> — foreign loanwords (コーヒー, coffee), foreign names, scientific terms and emphasis, a bit like italics.</li>
+<li><strong>Katakana</strong> — foreign loanwords (<span lang="ja">コーヒー</span>, coffee), foreign names, scientific terms and emphasis, a bit like italics.</li>
 <li><strong>Kanji</strong> — the Chinese-derived characters for word roots. Thousands of them — and deliberately <em>not</em> what this site teaches. {LIMIT}</li></ul>
 <h2>A sane learning order</h2><div class="steps">
 <div class="step"><strong>1 · Hiragana basics (46)</strong>The five vowels, then row by row: k, s, t, n, h, m, y, r, w. Most learners can recognise these within a week of short daily drills.</div>
-<div class="step"><strong>2 · Dakuten (25)</strong>Not new shapes — small marks on shapes you know: か→が, さ→ざ, た→だ, は→ば/ぱ.</div>
-<div class="step"><strong>3 · Yōon (33)</strong>Small ゃ ゅ ょ combinations: きゃ kya, しゃ sha, ちゃ cha. Again, blends of known shapes.</div>
+<div class="step"><strong>2 · Dakuten (25)</strong>Not new shapes — small marks on shapes you know: <span lang="ja">か→が, さ→ざ, た→だ, は→ば/ぱ</span>.</div>
+<div class="step"><strong>3 · Yōon (33)</strong>Small <span lang="ja">ゃ ゅ ょ</span> combinations: <span lang="ja">きゃ</span> kya, <span lang="ja">しゃ</span> sha, <span lang="ja">ちゃ</span> cha. Again, blends of known shapes.</div>
 <div class="step"><strong>4 · Katakana, same order</strong>The sounds are identical, so this is pure shape-learning — the drill's katakana track reuses everything you already know.</div>
 <div class="step"><strong>5 · Words, not more charts</strong>Once kana are automatic, read real words. Speed comes from the <a href="/sprint/">sprint</a> and from reading, not from re-studying the chart.</div>
 </div>
@@ -260,13 +269,14 @@ PAGES["about/index.html"]=page("About KanaDojo — A Free Adaptive Kana Trainer"
  "/about/", f"""
 <section class="hero"><h1>About <span>KanaDojo</span></h1></section>
 <section><p>Most kana websites are a static chart with a quiz bolted on. KanaDojo is the other way round: the product is an adaptive drill engine (a Leitner-box spaced-repetition scheduler, running entirely in your browser), and the complete charts — 46 basic, 25 dakuten/handakuten and 33 yōon per script — are the dataset underneath it.</p>
-<h2>The data</h2><p>The kana dataset is factual script data: the standard gojūon tables for hiragana and katakana with Hepburn romaji, including the irregular readings (し shi, ち chi, つ tsu, ふ fu, を wo). Counts are exact and test-verified: 104 characters per script, 208 in total.</p>
+<h2>The data</h2><p>The kana dataset is factual script data: the standard gojūon tables for hiragana and katakana with Hepburn romaji, including the irregular readings (<span lang="ja">し</span> shi, <span lang="ja">ち</span> chi, <span lang="ja">つ</span> tsu, <span lang="ja">ふ</span> fu, <span lang="ja">を</span> wo). Counts are exact and test-verified: 104 characters per script, 208 in total.</p>
 <h2>What KanaDojo is not</h2><p>{LIMIT} It does not teach kanji, vocabulary or grammar, and it will not make you fluent — it gets the first gate out of your way, properly.</p>
 <p class="small">Facts checked {CHECKED}.</p></section>""")
 
 PAGES["privacy/index.html"]=page("Privacy — KanaDojo","Your progress never leaves your device. No account, no server-side tracking of your answers.","/privacy/","""
 <section class="hero"><h1>Privacy</h1></section>
-<section><p>Every drill on KanaDojo runs entirely in your browser. Your answers, mastery, streak and sprint best are stored only in your browser's local storage — they are never sent to a server, and there is no account to sign into. Clearing this site's data deletes them. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p></section>""")
+<section><p>Every drill on KanaDojo runs entirely in your browser. Your answers, mastery, streak and sprint best are stored only in your browser's local storage — they are never sent to a server, and there is no account to sign into. Clearing this site's data deletes them.</p>
+<p>Advertising: this site is designed to be supported by ads served through Adsterra, but <strong>no ads are served today</strong> — the ad slots on every page are currently empty placeholders, no advertising code runs, and no advertising cookies are set by this site. If ads are switched on later, this page will be updated to say so before they appear.</p></section>""")
 
 PAGES["404.html"]=head("Page not found — KanaDojo","That page is not here.","/404.html",noindex=True)+"""
 <section class="hero"><h1>404 — <span>that page is not here</span></h1><p class="lede">The drill is:</p><p><a class="btn" href="/">Open KanaDojo</a></p></section>"""+foot()

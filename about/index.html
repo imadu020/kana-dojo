@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About KanaDojo — A Free Adaptive Kana Trainer</title>
 <meta name="description" content="What KanaDojo is, how its spaced-repetition engine works, where its kana data comes from, and what it deliberately does not teach.">
+<meta name="theme-color" content="#00BFA5">
 <link rel="canonical" href="https://kana-dojo-o4u.pages.dev/about/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KanaDojo">
@@ -13,6 +14,7 @@
 <meta property="og:url" content="https://kana-dojo-o4u.pages.dev/about/">
 <meta property="og:image" content="https://kana-dojo-o4u.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kana-dojo-o4u.pages.dev/assets/og.png">
 <meta name="twitter:title" content="About KanaDojo — A Free Adaptive Kana Trainer">
 <meta name="twitter:description" content="What KanaDojo is, how its spaced-repetition engine works, where its kana data comes from, and what it deliberately does not teach.">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,14 +30,14 @@
 <body>
 <header class="site-head"><div class="head-in">
 <a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Kana<span>Dojo</span></a>
-<nav><a href="/">Drill</a><a href="/sprint/">Sprint</a><a href="/dashboard/">Dashboard</a><a href="/hiragana-chart/">Hiragana Chart</a><a href="/katakana-chart/">Katakana Chart</a><a href="/guide/">Guide</a><a href="/about/">About</a></nav>
+<nav><a href="/">Drill</a><a href="/sprint/">Sprint</a><a href="/dashboard/">Dashboard</a><a href="/charts/">Charts</a><a href="/hiragana-chart/">Hiragana Chart</a><a href="/katakana-chart/">Katakana Chart</a><a href="/guide/">Guide</a><a href="/about/">About</a></nav>
 </div></header>
 <main>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 
 <section class="hero"><h1>About <span>KanaDojo</span></h1></section>
 <section><p>Most kana websites are a static chart with a quiz bolted on. KanaDojo is the other way round: the product is an adaptive drill engine (a Leitner-box spaced-repetition scheduler, running entirely in your browser), and the complete charts — 46 basic, 25 dakuten/handakuten and 33 yōon per script — are the dataset underneath it.</p>
-<h2>The data</h2><p>The kana dataset is factual script data: the standard gojūon tables for hiragana and katakana with Hepburn romaji, including the irregular readings (し shi, ち chi, つ tsu, ふ fu, を wo). Counts are exact and test-verified: 104 characters per script, 208 in total.</p>
+<h2>The data</h2><p>The kana dataset is factual script data: the standard gojūon tables for hiragana and katakana with Hepburn romaji, including the irregular readings (<span lang="ja">し</span> shi, <span lang="ja">ち</span> chi, <span lang="ja">つ</span> tsu, <span lang="ja">ふ</span> fu, <span lang="ja">を</span> wo). Counts are exact and test-verified: 104 characters per script, 208 in total.</p>
 <h2>What KanaDojo is not</h2><p>KanaDojo teaches the two syllabaries — the first step of Japanese, not the whole language. It does not teach kanji, vocabulary or grammar, and it will not make you fluent — it gets the first gate out of your way, properly.</p>
 <p class="small">Facts checked 7 December 2026.</p></section><div class="ad-slot" data-slot="page-bottom"></div>
 </main>
@@ -44,9 +46,10 @@
 <footer class="site-foot"><div class="site-foot-in">
 <p><strong>KanaDojo</strong> — learn hiragana &amp; katakana with a trainer that skips what you already know. Data checked 7 December 2026.</p>
 <p class="foot-note">KanaDojo teaches the two syllabaries — the first step of Japanese, not the whole language. Progress is stored only in your browser (localStorage) — no account, nothing uploaded.</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/tts.js" defer></script>
 <script src="/assets/js/kana-data.js" defer></script>
 <script src="/assets/js/srs.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
