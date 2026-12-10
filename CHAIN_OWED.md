@@ -23,7 +23,9 @@ deployed, live-verified, IndexNow accepted.
 6. **GA4** — create a property in account "Imad's Websites" (417567704),
    then add the gtag block to `head()` in build.py (fleet pattern),
    rebuild, push.
-7. **Adsterra** — register the site under https://kana-dojo-o4u.pages.dev
+7. **Adsterra** — ✅ DONE 10 Dec 2026 (website 6268112; keys wired per
+   ADS_WIRE_10DEC.md). Original step text kept below for the record:
+   register the site under https://kana-dojo-o4u.pages.dev
    (adult OFF; NO popunder/social bar) and collect:
    - 728×90 banner invoke key → `page-top` slot
    - 300×250 banner invoke key → `in-content` slot

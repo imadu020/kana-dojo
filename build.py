@@ -118,15 +118,15 @@ def sisters():
     return f'<section class="sisters"><h2>Related sites</h2><div class="sister-grid">{cards}</div></section>\n'
 
 def foot():
-    # Smartlink: when this site's Adsterra Smartlink key exists, add the labelled
-    # "Sponsored" footer link here (fleet pattern — see assets/js/ads.js config).
+    # Smartlink (Adsterra website 6268112, placement 32775172): the labelled
+    # "Sponsored" footer link (fleet pattern — see assets/js/ads.js config).
     return f"""<div class="ad-slot" data-slot="page-bottom"></div>
 </main>
 {sisters()}
 <footer class="site-foot"><div class="site-foot-in">
 <p><strong>KanaDojo</strong> — learn hiragana &amp; katakana with a trainer that skips what you already know. Data checked {CHECKED}.</p>
 <p class="foot-note">{LIMIT} Progress is stored only in your browser (localStorage) — no account, nothing uploaded.</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a> · <a href="https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/tts.js" defer></script>

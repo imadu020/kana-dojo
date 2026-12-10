@@ -1,18 +1,17 @@
 /* KanaDojo — ad loader (fleet pattern).
-   Adsterra registration is part of the launch chain: slots stay EMPTY
-   (placeholders) until the site's own invoke keys exist, then they are
-   pasted into ADS_CONFIG below. page-top = 728x90 banner ·
-   in-content = 300x250 banner · page-bottom = Native banner.
+   Adsterra website 6268112 (registered 10 Dec 2026, Approved) — the site's
+   own invoke keys are pasted into ADS_CONFIG below. page-top = 728x90
+   banner · in-content = 300x250 banner · page-bottom = Native banner.
    No popunder, no social bar — ever. Empty slots remove themselves. */
 window.ADS_CONFIG = {
   slots: {
-    /* "page-top": "<script>atOptions={'key':'PASTE_728x90_KEY','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_728x90_KEY/invoke.js\"></script>", */
-    /* "in-content": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script>", */
-    /* "page-bottom": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://HOST/21/PASTE_NATIVE_KEY/invoke.js\"></script><div id=\"container-PASTE_NATIVE_KEY\"></div>" */
+    "page-top": "<script>atOptions={'key':'290dd9866f0e3885ab6331cabce7fed5','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/290dd9866f0e3885ab6331cabce7fed5/invoke.js\"></script>",
+    "in-content": "<script>atOptions={'key':'63a56ab92029fa666689b0df7924a1d3','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/63a56ab92029fa666689b0df7924a1d3/invoke.js\"></script>",
+    "page-bottom": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/d58c43f175b6b2db049fdda0de63d2ac/invoke.js\"></script><div id=\"container-d58c43f175b6b2db049fdda0de63d2ac\"></div>"
   },
-  /* Labelled footer Smartlink goes here when the site's key exists:
-     smartlink: "https://HOST/4/PASTE_SMARTLINK_KEY" (rendered in the footer as "Sponsored") */
-  smartlink: ""
+  /* Smartlink (placement 32775172) — rendered in the footer as the labelled
+     "Sponsored" link (see build.py foot()). */
+  smartlink: "https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5"
 };
 /* Genuine-download Smartlink hook (fleet pattern): inert while smartlink is empty. */
 window.noteGenuineDownload = function () {
