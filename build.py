@@ -102,11 +102,12 @@ def head(title,desc,path,ld_extra="",noindex=False):
 {ld_extra}
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-head"><div class="head-in">
 <a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Kana<span>Dojo</span></a>
 <nav>{''.join(f'<a href="{h}">{t}</a>' for t,h in NAV)}</nav>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
@@ -327,9 +328,9 @@ PAGES["kana-converter/index.html"]=page("Romaji to Hiragana & Katakana Converter
 <button type="button" data-conv-example="コーヒー">コーヒー</button></div>
 <p class="small" data-conv-detected role="status"></p>
 <div class="conv-outs">
-<div class="conv-out"><h3>Hiragana</h3><p class="conv-text" lang="ja" data-out-hiragana>—</p><button class="btn ghost" type="button" data-copy="hiragana">Copy</button> <button class="btn ghost" type="button" data-hear="hiragana">🔊 Hear it</button></div>
-<div class="conv-out"><h3>Katakana</h3><p class="conv-text" lang="ja" data-out-katakana>—</p><button class="btn ghost" type="button" data-copy="katakana">Copy</button> <button class="btn ghost" type="button" data-hear="katakana">🔊 Hear it</button></div>
-<div class="conv-out"><h3>Romaji (Hepburn)</h3><p class="conv-text" data-out-romaji>—</p><button class="btn ghost" type="button" data-copy="romaji">Copy</button></div>
+<div class="conv-out"><h2>Hiragana</h2><p class="conv-text" lang="ja" data-out-hiragana>—</p><button class="btn ghost" type="button" data-copy="hiragana">Copy</button> <button class="btn ghost" type="button" data-hear="hiragana">🔊 Hear it</button></div>
+<div class="conv-out"><h2>Katakana</h2><p class="conv-text" lang="ja" data-out-katakana>—</p><button class="btn ghost" type="button" data-copy="katakana">Copy</button> <button class="btn ghost" type="button" data-hear="katakana">🔊 Hear it</button></div>
+<div class="conv-out"><h2>Romaji (Hepburn)</h2><p class="conv-text" data-out-romaji>—</p><button class="btn ghost" type="button" data-copy="romaji">Copy</button></div>
 </div>
 <p class="tool-hint">Honest limits: this converts <em>sounds between writing systems</em>, it does not translate. Type the Japanese word in romaji (<em>neko</em>) to get <span lang="ja">ねこ</span>; typing the English word will not give you the Japanese word. Kanji passes through unchanged. Particles are written as spelled — type <em>ha</em> for the topic particle <span lang="ja">は</span> (the greetings <em>konnichiwa</em> and <em>konbanwa</em> are recognised automatically).</p>
 </div>

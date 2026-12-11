@@ -137,7 +137,7 @@ button.kk:hover{color:var(--accent-dark);transform:scale(1.12)}
 .conv-input:focus{outline:3px solid var(--accent);border-color:var(--accent)}
 .conv-outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
 .conv-out{border:2px solid var(--accent);border-radius:14px;padding:16px;background:#fff}
-.conv-out h3{margin:0 0 8px;color:var(--accent-dark);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.conv-out h2, .conv-out h3{margin:0 0 8px;color:var(--accent-dark);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
 .conv-text{font-size:1.7rem;font-weight:800;line-height:1.35;min-height:1.4em;word-break:break-word;margin:0 0 12px}
 .conv-out .btn{padding:8px 14px;font-size:.92rem}
 .example-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -149,3 +149,8 @@ button.kk:hover{color:var(--accent-dark);transform:scale(1.12)}
 .pair .pair-kana{font-size:2.2rem;font-weight:800;letter-spacing:.15em}
 .pair .pair-romaji{color:var(--accent-dark);font-weight:800}
 .miss-chip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;margin:3px 2px;font-weight:700}
+
+/* Accessibility (11 Dec audit): skip link */
+.skip-link{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:12px 16px;z-index:9999;border-radius:0 0 8px 0;font-weight:600}
+.skip-link:focus{left:0}
+
