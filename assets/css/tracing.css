@@ -1,0 +1,48 @@
+/* Qalam Tracing Sheets — Arabic & Urdu tracing generator (12 Dec 2026).
+   Self-hosted OFL fonts: Noto Nastaliq Urdu (Urdu), Noto Naskh Arabic. */
+@font-face{font-family:"Noto Nastaliq Urdu";src:url("/assets/fonts/NotoNastaliqUrdu-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url("/assets/fonts/NotoNaskhArabic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Naskh Arabic";src:url("/assets/fonts/NotoNaskhArabic-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+.ur{font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
+.ar{font-family:"Noto Naskh Arabic",serif;line-height:1.7}
+.trace-tool{border:2px solid var(--accent);border-radius:16px;padding:20px;margin:0 0 26px;background:#fff}
+.trace-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.trace-controls label{display:block;font-weight:700;font-size:.92rem;color:var(--accent-deep)}
+.trace-controls select,.trace-controls input[type=text],.trace-controls textarea{width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1.05rem;background:#fff;color:var(--ink)}
+.trace-controls textarea{font-size:1.35rem;min-height:64px;resize:vertical}
+.trace-controls select:focus,.trace-controls input:focus,.trace-controls textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.seg button{flex:1;min-height:48px;padding:9px 10px;border:2px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent-dark);font-weight:700;font-size:.98rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-dark);color:#fff}
+.seg button .glyph{font-size:1.25rem;font-weight:400}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:6px 0 14px}
+.letter-grid button{min-height:62px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;padding:4px 2px;color:var(--ink)}
+.letter-grid button .lg{display:block;font-size:1.7rem;line-height:1.5}
+.letter-grid button .ln{display:block;font-size:.68rem;color:var(--muted);font-weight:700}
+.letter-grid button[aria-pressed=true]{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+.letter-grid button[aria-pressed=true] .ln{color:#d7f3ec}
+.name-chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.name-chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-size:1.2rem;cursor:pointer;color:var(--accent-deep)}
+.name-chips button:hover{background:var(--soft)}
+.trace-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.sheet-wrap{background:#eef6f3;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.sheet-wrap canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 6px 24px rgba(0,77,64,.18);border-radius:4px}
+.sheet-cap{font-size:.88rem;color:var(--muted);margin-top:10px}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:.95rem;margin-top:8px}
+.checkline input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent-dark)}
+.forms-table{width:100%;border-collapse:collapse;margin:14px 0}
+.forms-table th,.forms-table td{border:1px solid var(--line);padding:8px;text-align:center}
+.forms-table th{background:var(--soft);color:var(--accent-deep);font-size:.9rem}
+.forms-table td{font-size:1.9rem;line-height:1.6}
+.alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:16px 0}
+.alpha-cell{border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;background:#fff}
+.alpha-cell .ag{display:block;font-size:2.4rem;line-height:1.55;color:var(--accent-deep)}
+.alpha-cell .an{display:block;font-weight:700;font-size:.85rem}
+.alpha-cell .aw{display:block;color:var(--muted);font-size:.9rem}
+#print-area{display:none}
+@media print{
+  body>*{display:none!important}
+  #print-area{display:block!important}
+  #print-area img{width:100%;page-break-after:always}
+}
+@media (max-width:560px){.trace-tool{padding:14px}.sheet-wrap{padding:8px}}

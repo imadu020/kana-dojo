@@ -60,14 +60,14 @@ def entries():
 ENTRIES = entries()
 COUNTS = {k: sum(1 for e in ENTRIES if e["kind"]==k)//2 for k in ("basic","dakuten","yoon")}
 
-NAV = [("Drill","/"),("Converter","/kana-converter/"),("Words","/words/"),("Look-alikes","/look-alikes/"),("Sprint","/sprint/"),("Dashboard","/dashboard/"),("Charts","/charts/"),("Guide","/guide/"),("About","/about/")]
+NAV = [("Drill","/"),("Converter","/kana-converter/"),("Words","/words/"),("Look-alikes","/look-alikes/"),("Sprint","/sprint/"),("Dashboard","/dashboard/"),("Charts","/charts/"),("Guide","/guide/"),("Tracing","/tracing/"),("About","/about/")]
 
 # Wrap runs of Japanese characters in lang="ja" spans (HTML rendering only —
 # never applied to the JSON-LD copies of the same text).
 JA_RE = re.compile(r'[぀-ヿ㐀-鿿]+')
 def ja(s): return JA_RE.sub(lambda m: f'<span lang="ja">{m.group(0)}</span>', s)
 
-def head(title,desc,path,ld_extra="",noindex=False):
+def head(title,desc,path,ld_extra="",noindex=False,extra_head=""):
     url=BASE+path
     ld='{"@context":"https://schema.org","@type":"WebSite","name":"KanaDojo","url":"'+BASE+'/"}'
     robots='<meta name="robots" content="noindex, follow">' if noindex else ''
@@ -97,7 +97,7 @@ def head(title,desc,path,ld_extra="",noindex=False):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">{extra_head}
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
@@ -127,7 +127,7 @@ def foot(extra_scripts=""):
 <footer class="site-foot"><div class="site-foot-in">
 <p><strong>KanaDojo</strong> — learn hiragana &amp; katakana with a trainer that skips what you already know. Data checked {CHECKED}.</p>
 <p class="foot-note">{LIMIT} Progress is stored only in your browser (localStorage) — no account, nothing uploaded.</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/kana-converter/">Kana converter</a> · <a href="/words/">Read real words</a> · <a href="/look-alikes/">Look-alike kana</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a> · <a href="https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/kana-converter/">Kana converter</a> · <a href="/words/">Read real words</a> · <a href="/look-alikes/">Look-alike kana</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="/tracing/">Arabic &amp; Urdu tracing sheets</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a> · <a href="https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/tts.js" defer></script>
@@ -144,8 +144,8 @@ def faq_html(faqs): return "".join(f"<h3>{ja(q)}</h3><p>{ja(a)}</p>" for q,a in 
 def app_ld(name,path):
     data={"@context":"https://schema.org","@type":"WebApplication","name":name,"url":BASE+path,"applicationCategory":"EducationalApplication","operatingSystem":"Any (browser)","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
     return '<script type="application/ld+json">'+json.dumps(data)+'</script>'
-def page(title,desc,path,body,ld_extra="",extra_scripts=""):
-    return head(title,desc,path,ld_extra)+body+foot(extra_scripts)
+def page(title,desc,path,body,ld_extra="",extra_scripts="",extra_head=""):
+    return head(title,desc,path,ld_extra,extra_head=extra_head)+body+foot(extra_scripts)
 
 def chart_table(rows, script_idx):
     out='<div class="table-scroll"><table class="kana"><tbody>'
@@ -208,6 +208,7 @@ PAGES["index.html"]=page("Learn Hiragana & Katakana Free Online — Kana Quiz & 
 <section><h2>More ways to practise</h2><div class="cards">
 <a class="card" href="/kana-converter/"><span class="card-title">Romaji ↔ kana converter</span><span class="card-ex">Type <em>arigatou</em> and get <span lang="ja">ありがとう</span> and <span lang="ja">アリガトウ</span> live — or paste kana to get Hepburn romaji back. Copy and hear-it buttons included.</span><span class="card-go">Convert →</span></a>
 <a class="card" href="/words/"><span class="card-title">Read real Japanese words</span><span class="card-ex">78 everyday words in hiragana and katakana — <span lang="ja">ねこ</span>, <span lang="ja">がっこう</span>, <span lang="ja">コーヒー</span> — type the reading, then see the meaning.</span><span class="card-go">Read words →</span></a>
+<a class="card" href="/tracing/"><span class="card-title">Arabic &amp; Urdu tracing sheets for kids</span><span class="card-ex">Free printable name and letter tracing worksheets — dotted-outline Arabic letters and true Nastaliq Urdu, personalised with your child's name. No sign-up, no watermark.</span><span class="card-go">Make a sheet →</span></a>
 <a class="card" href="/look-alikes/"><span class="card-title">Look-alike kana drill</span><span class="card-ex"><span lang="ja">ぬ</span> vs <span lang="ja">め</span>, <span lang="ja">シ</span> vs <span lang="ja">ツ</span> — the pairs everyone confuses, drilled against each other with the tell explained.</span><span class="card-go">Drill the pairs →</span></a>
 </div></section>
 <section><h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>""", faq_ld(FAQS)+app_ld("KanaDojo","/"))
@@ -409,6 +410,9 @@ PAGES["look-alikes/index.html"]=page("Look-Alike Kana — Similar Hiragana & Kat
 <p>Once the pairs stop tripping you, go back to the <a href="/">adaptive drill</a> for the full 208, test speed in the <a href="/sprint/">sprint</a>, and read the shapes in context on the <a href="/words/">word-reading page</a>. Full reference: <a href="/hiragana-chart/">hiragana chart</a> · <a href="/katakana-chart/">katakana chart</a>.</p></section>""",
  app_ld("Look-Alike Kana Drill","/look-alikes/"),
  '<script src="/assets/js/lookalikes.js" defer></script>\n')
+
+from tracing_pages import tracing_pages
+PAGES.update(tracing_pages(page, faq_ld, faq_html, app_ld))
 
 PAGES["404.html"]=head("Page not found — KanaDojo","That page is not here.","/404.html",noindex=True)+"""
 <section class="hero"><h1>404 — <span>that page is not here</span></h1><p class="lede">The drill is:</p><p><a class="btn" href="/">Open KanaDojo</a></p></section>"""+foot()
