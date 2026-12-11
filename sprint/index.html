@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>60-Second Kana Sprint — Test Yourself | KanaDojo</title>
-<meta name="description" content="How many kana can you read in 60 seconds? A free timed sprint over the 46 basic hiragana and katakana — instant start, instant score, no sign-up.">
+<title>Hiragana & Katakana Test — 60-Second Kana Quiz Online | KanaDojo</title>
+<meta name="description" content="Test yourself free online: how many hiragana and katakana can you read in 60 seconds? Pick a script, type each romaji, get your score and missed kana. No sign-up.">
 <meta name="theme-color" content="#00BFA5">
 <link rel="canonical" href="https://kana-dojo-o4u.pages.dev/sprint/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KanaDojo">
-<meta property="og:title" content="60-Second Kana Sprint — Test Yourself | KanaDojo">
-<meta property="og:description" content="How many kana can you read in 60 seconds? A free timed sprint over the 46 basic hiragana and katakana — instant start, instant score, no sign-up.">
+<meta property="og:title" content="Hiragana & Katakana Test — 60-Second Kana Quiz Online | KanaDojo">
+<meta property="og:description" content="Test yourself free online: how many hiragana and katakana can you read in 60 seconds? Pick a script, type each romaji, get your score and missed kana. No sign-up.">
 <meta property="og:url" content="https://kana-dojo-o4u.pages.dev/sprint/">
 <meta property="og:image" content="https://kana-dojo-o4u.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kana-dojo-o4u.pages.dev/assets/og.png">
-<meta name="twitter:title" content="60-Second Kana Sprint — Test Yourself | KanaDojo">
-<meta name="twitter:description" content="How many kana can you read in 60 seconds? A free timed sprint over the 46 basic hiragana and katakana — instant start, instant score, no sign-up.">
+<meta name="twitter:title" content="Hiragana & Katakana Test — 60-Second Kana Quiz Online | KanaDojo">
+<meta name="twitter:description" content="Test yourself free online: how many hiragana and katakana can you read in 60 seconds? Pick a script, type each romaji, get your score and missed kana. No sign-up.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
@@ -30,7 +30,7 @@
 <body>
 <header class="site-head"><div class="head-in">
 <a class="brand" href="/"><img class="logo-mark" src="/assets/img/logo.svg" alt="" width="38" height="38">Kana<span>Dojo</span></a>
-<nav><a href="/">Drill</a><a href="/sprint/">Sprint</a><a href="/dashboard/">Dashboard</a><a href="/charts/">Charts</a><a href="/hiragana-chart/">Hiragana Chart</a><a href="/katakana-chart/">Katakana Chart</a><a href="/guide/">Guide</a><a href="/about/">About</a></nav>
+<nav><a href="/">Drill</a><a href="/kana-converter/">Converter</a><a href="/words/">Words</a><a href="/look-alikes/">Look-alikes</a><a href="/sprint/">Sprint</a><a href="/dashboard/">Dashboard</a><a href="/charts/">Charts</a><a href="/guide/">Guide</a><a href="/about/">About</a></nav>
 </div></header>
 <main>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
@@ -38,11 +38,14 @@
 <section class="hero"><p class="kicker">Test Yourself · 60 Seconds</p><h1>The 60-second kana sprint</h1>
 <p class="lede">One minute, as many kana as you can read. Type each romaji and press Enter. This is the fastest way to find out where you really stand — try it before you drill, then again after.</p></section>
 <div class="tool" data-sprint>
+<div class="drill-controls"><label>Script <select data-sprint-script><option value="both" selected>Hiragana + katakana</option><option value="hiragana">Hiragana only</option><option value="katakana">Katakana only</option></select></label></div>
+<p class="small" data-sprint-best role="status"></p>
 <p>Time left: <span class="sprint-time" data-sprint-time>60</span>s · Score: <strong data-sprint-score>0 / 0</strong></p>
 <div class="kana-big" data-sprint-prompt lang="ja">あ</div>
 <form data-sprint-form><div class="typed-row"><input type="text" data-sprint-input disabled autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="romaji…" aria-label="Type the romaji"><button class="btn" type="submit">Enter</button></div></form>
 <p class="msg" data-sprint-msg role="status"></p>
 <p><button class="btn" type="button" data-sprint-start>Start the 60-second sprint</button></p>
+<p data-sprint-missed></p>
 </div>
 <div class="ad-slot" data-slot="in-content"></div>
 <section><h2>Then close the gaps</h2><p>Every kana you missed in the sprint is exactly what the <a href="/">adaptive drill</a> will resurface first. Your sprint best is saved on this device only.</p></section><div class="ad-slot" data-slot="page-bottom"></div>
@@ -50,9 +53,9 @@
 <section class="sisters"><h2>Related sites</h2><div class="sister-grid"><a class="sister-card" style="--sc:#006064" href="https://verb-conjugator.pages.dev"><span class="sister-mark">V</span><span class="sister-body"><strong>Verb Conjugator</strong><span>Spanish, French & Portuguese verbs, fully conjugated</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#00B0FF" href="https://times-tables-world.pages.dev"><span class="sister-mark">T</span><span class="sister-body"><strong>Times Tables World</strong><span>Times tables practice in five languages</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#283593" href="https://test-arena-1nz.pages.dev"><span class="sister-mark">A</span><span class="sister-body"><strong>Test Arena</strong><span>Every type of test, every level — timed mocks</span></span><span class="sister-go">Open →</span></a></div></section>
 
 <footer class="site-foot"><div class="site-foot-in">
-<p><strong>KanaDojo</strong> — learn hiragana &amp; katakana with a trainer that skips what you already know. Data checked 7 December 2026.</p>
+<p><strong>KanaDojo</strong> — learn hiragana &amp; katakana with a trainer that skips what you already know. Data checked 11 December 2026.</p>
 <p class="foot-note">KanaDojo teaches the two syllabaries — the first step of Japanese, not the whole language. Progress is stored only in your browser (localStorage) — no account, nothing uploaded.</p>
-<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a> · <a href="https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+<p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/kana-converter/">Kana converter</a> · <a href="/words/">Read real words</a> · <a href="/look-alikes/">Look-alike kana</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a> · <a href="https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/tts.js" defer></script>

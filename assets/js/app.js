@@ -64,6 +64,7 @@ function renderSummary(){
 var drillEl=document.querySelector("[data-drill]");
 if(drillEl){
   var cur=null, curMode="mc", answered=false;
+  var sessRight=0, sessTried=0, sessStreak=0;
   var sessionNewCount=0; /* new cards introduced this page session (maxNew cap) */
   var deferred={}; /* skip deferral: card id -> prompts it must sit behind */
   var promptEl=drillEl.querySelector("[data-prompt]"), choicesEl=drillEl.querySelector("[data-choices]"),
@@ -112,7 +113,7 @@ if(drillEl){
   function stats(s,track){
     var cards=poolEntries(track).map(function(e){ return cardFor(s,e.id); });
     var st=SRS.countStats(cards); var mastered=cards.filter(function(c){return c.mastered;}).length;
-    statEl.textContent="Track: "+track+" · Learning: "+st.learning+" · Learned: "+st.learned+"/"+cards.length+" · Mastered (out of rotation): "+mastered+" · Due now: "+SRS.dueCount(cards,Date.now())+" · Accuracy: "+(st.accuracy===null?"—":st.accuracy+"%");
+    statEl.textContent="This session: "+sessRight+"/"+sessTried+" correct · streak "+sessStreak+" · Track: "+track+" · Learning: "+st.learning+" · Learned: "+st.learned+"/"+cards.length+" · Mastered (out of rotation): "+mastered+" · Due now: "+SRS.dueCount(cards,Date.now())+" · Accuracy: "+(st.accuracy===null?"—":st.accuracy+"%");
   }
   function next(){
     answered=false; msgEl.textContent=""; if(typedInput) typedInput.value="";
@@ -132,7 +133,8 @@ if(drillEl){
          reading, and judgement is keyed to the reading, not the id. */
       var opts=SRS.buildChoices(entries,cur,3);
       opts.forEach(function(o){
-        var b=document.createElement("button"); b.type="button"; b.className="choice"; b.textContent= reverse? o.kana : o.romaji;
+        var b=document.createElement("button"); b.type="button"; b.className="choice";
+        b.innerHTML='<span class="choice-key" aria-hidden="true">'+(choicesEl.children.length+1)+'</span>'+esc(reverse? o.kana : o.romaji);
         b.addEventListener("click",function(){ answer(SRS.isChoiceCorrect(o,cur), b); }); choicesEl.appendChild(b);
       });
     } else if(typedInput){ typedInput.focus(); }
@@ -141,6 +143,7 @@ if(drillEl){
   drillRefresh=next;
   function answer(ok, btn){
     if(answered||!cur) return; answered=true;
+    sessTried++; if(ok){sessRight++; sessStreak++;} else sessStreak=0;
     var s=state(); var c=cardFor(s,cur.id); var wasIntroduced=c.introduced;
     var updated=SRS.review(c, ok, Date.now()); s.cards[cur.id]=updated;
     if(!wasIntroduced) sessionNewCount+=1;
@@ -157,6 +160,13 @@ if(drillEl){
     next();
   }
   drillEl.querySelector("[data-next]").addEventListener("click",skip);
+  document.addEventListener("keydown",function(ev){
+    if(answered||curMode==="typed") return;
+    var tag=(ev.target&&ev.target.tagName)||"";
+    if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;
+    var n=parseInt(ev.key,10);
+    if(n>=1&&n<=9){ var btns=choicesEl.querySelectorAll(".choice"); if(btns[n-1]) btns[n-1].click(); }
+  });
   drillEl.querySelectorAll("[data-track],[data-mode]").forEach(function(el){ el.addEventListener("change",next); });
   if(typedEl) typedEl.addEventListener("submit",function(ev){ ev.preventDefault(); if(!cur) return; answer(SRS.isTypedCorrect(typedInput.value, cur), null); });
   /* mixed review button: jumps track to both and mode to mc */
@@ -184,15 +194,24 @@ if(sprintEl){
       sScore=sprintEl.querySelector("[data-sprint-score]"), sTime=sprintEl.querySelector("[data-sprint-time]"),
       sStart=sprintEl.querySelector("[data-sprint-start]"), sMsg=sprintEl.querySelector("[data-sprint-msg]"),
       sForm=sprintEl.querySelector("[data-sprint-form]");
-  var score=0, tried=0, curS=null, timer=null, endsAt=0, running=false;
-  function newQ(){ var pool=DATA.filter(function(e){return e.kind==="basic";}); curS=pool[Math.floor(Math.random()*pool.length)]; sPrompt.textContent=curS.kana; sInput.value=""; sInput.focus(); }
-  function finish(){ running=false; clearInterval(timer); sTime.textContent="0"; sMsg.textContent="Time! Score: "+score+" correct of "+tried+" tried. Best sprint is saved on this device.";
-    try{ var best=+localStorage.getItem("kanadojo-sprint-best")||0; if(score>best) localStorage.setItem("kanadojo-sprint-best",String(score)); }catch(e){}
+  var score=0, tried=0, curS=null, timer=null, endsAt=0, running=false, missed=[];
+  var sScript=sprintEl.querySelector("[data-sprint-script]"), sBest=sprintEl.querySelector("[data-sprint-best]"),
+      sMissed=sprintEl.querySelector("[data-sprint-missed]");
+  function bestScore(){ try{return +localStorage.getItem("kanadojo-sprint-best")||0;}catch(e){return 0;} }
+  function showBest(){ if(sBest) sBest.textContent=bestScore()>0?("Your best on this device: "+bestScore()+" correct in 60 seconds."):"No sprint finished on this device yet — your best will be saved here."; }
+  showBest();
+  function newQ(){ var track=sScript?sScript.value:"both";
+    var pool=DATA.filter(function(e){return e.kind==="basic"&&(track==="both"||e.script===track);});
+    curS=pool[Math.floor(Math.random()*pool.length)]; sPrompt.textContent=curS.kana; sInput.value=""; sInput.focus(); }
+  function finish(){ running=false; clearInterval(timer); sTime.textContent="0"; sMsg.textContent="Time! Score: "+score+" correct of "+tried+" tried."+(score>=bestScore()&&score>0?" New best on this device!":" Best on this device: "+bestScore()+".");
+    if(sMissed){ sMissed.innerHTML=missed.length?("<strong>Missed this sprint</strong> (the drill will resurface these first): "+missed.map(function(m){return '<span class="miss-chip"><span lang="ja">'+esc(m.kana)+'</span> '+esc(m.romaji)+'</span>';}).join(" ")):"<strong>No misses</strong> — every kana you tried was correct."; }
+    try{ var best=bestScore(); if(score>best) localStorage.setItem("kanadojo-sprint-best",String(score)); }catch(e){}
+    showBest();
     var s=state(); touchStreak(s); save(s); sStart.disabled=false; sInput.disabled=true; renderSummary(); }
-  sStart.addEventListener("click",function(){ score=0; tried=0; running=true; sScore.textContent="0 / 0"; sMsg.textContent="Type the romaji for each kana. Go!"; sStart.disabled=true; sInput.disabled=false; endsAt=Date.now()+60000; newQ();
+  sStart.addEventListener("click",function(){ score=0; tried=0; missed=[]; if(sMissed)sMissed.innerHTML=""; running=true; sScore.textContent="0 / 0"; sMsg.textContent="Type the romaji for each kana. Go!"; sStart.disabled=true; sInput.disabled=false; endsAt=Date.now()+60000; newQ();
     timer=setInterval(function(){ var left=Math.max(0,Math.ceil((endsAt-Date.now())/1000)); sTime.textContent=String(left); if(left<=0) finish(); },200); });
   sForm.addEventListener("submit",function(ev){ ev.preventDefault(); if(!running||!curS) return; tried++;
-    var ok=SRS.isTypedCorrect(sInput.value, curS); if(ok) score++;
+    var ok=SRS.isTypedCorrect(sInput.value, curS); if(ok) score++; else missed.push(curS);
     /* Sprint answers are real SRS reviews: a correct answer introduces/
        promotes the card; a miss enters it at box 0, due in 10 minutes,
        so the drill resurfaces missed sprint kana first — as claimed. */
