@@ -98,7 +98,7 @@ def head(title,desc,path,ld_extra="",noindex=False,extra_head=""):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css">{extra_head}
+<link rel="stylesheet" href="/assets/css/style.css?v=design16d">{extra_head}
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
@@ -130,7 +130,7 @@ def foot(extra_scripts=""):
 <p class="foot-note">{LIMIT} Progress is stored only in your browser (localStorage) — no account, nothing uploaded.</p>
 <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/guide/">Learning guide</a> · <a href="/kana-converter/">Kana converter</a> · <a href="/words/">Read real words</a> · <a href="/look-alikes/">Look-alike kana</a> · <a href="/charts/">Kana charts</a> · <a href="/dashboard/">Dashboard</a> · <a href="/tracing/">Arabic &amp; Urdu tracing sheets</a> · <a href="https://webmintpk.pages.dev">WebMint hub — all our websites</a> · <a href="https://araplhn.org/4/e940dda56dfa37ce8ddee3b0b2fd61c5" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </div></footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/tts.js" defer></script>
 <script src="/assets/js/kana-data.js" defer></script>
 <script src="/assets/js/srs.js" defer></script>
@@ -192,27 +192,29 @@ PAGES={}
 PAGES["index.html"]=page("Learn Hiragana & Katakana Free Online — Kana Quiz & Trainer | KanaDojo",
  "Learn hiragana and katakana free online: all 208 kana in an adaptive quiz trainer with spaced repetition, charts, a romaji converter and word reading. No sign-up.",
  "/", f"""
-<section class="hero"><p class="kicker">Free · No sign-up · Progress saved in your browser</p>
+<section class="hero">
 <h1>Learn kana — <span>the trainer skips what you already know</span></h1>
 <p class="lede">All 208 kana (46 basic + 25 dakuten + 33 yōon, in both hiragana and katakana) taught by a real spaced-repetition engine: characters you know fade out of your rotation, characters you miss come straight back. {LIMIT}</p>
 <p class="small" data-kd-summary role="status"></p>
 <p><a class="btn" href="/sprint/">Try the 60-second sprint →</a> <a class="btn ghost" href="/dashboard/">My dashboard</a></p>
 <div class="kana-strip" lang="ja" aria-hidden="true">あいうえお アイウエオ かきくけこ カキクケコ</div></section>
 {DRILL}
-<div class="ad-slot" data-slot="in-content"></div>
+<div class="ad-slot" data-slot="native"></div>
 <section><h2>From zero to reading kana</h2><div class="steps">
 <div class="step"><strong>1 · Drill</strong>Start above. New kana arrive a few at a time; the engine handles the scheduling.</div>
 <div class="step"><strong>2 · Sprint</strong>The <a href="/sprint/">60-second sprint</a> turns recognition into speed — a stranger can go from zero to a scored sprint in under a minute.</div>
 <div class="step"><strong>3 · Watch mastery grow</strong>The <a href="/dashboard/">dashboard</a> colours every character by its box, so “what you know” is visible at a glance.</div>
 <div class="step"><strong>4 · Use the charts</strong>Full printable <a href="/hiragana-chart/">hiragana</a> and <a href="/katakana-chart/">katakana</a> charts for the wall — browse both from the <a href="/charts/">charts hub</a>, and tap any kana on a chart to hear it spoken.</div>
 </div></section>
-<section><h2>More ways to practise</h2><div class="cards">
+<section><div class="ad-slot leader-slot" data-slot="page-top"></div>
+<h2>More ways to practise</h2><div class="cards">
 <a class="card" href="/kana-converter/"><span class="card-title">Romaji ↔ kana converter</span><span class="card-ex">Type <em>arigatou</em> and get <span lang="ja">ありがとう</span> and <span lang="ja">アリガトウ</span> live — or paste kana to get Hepburn romaji back. Copy and hear-it buttons included.</span><span class="card-go">Convert →</span></a>
 <a class="card" href="/words/"><span class="card-title">Read real Japanese words</span><span class="card-ex">78 everyday words in hiragana and katakana — <span lang="ja">ねこ</span>, <span lang="ja">がっこう</span>, <span lang="ja">コーヒー</span> — type the reading, then see the meaning.</span><span class="card-go">Read words →</span></a>
 <a class="card" href="/tracing/"><span class="card-title">Arabic &amp; Urdu tracing sheets for kids</span><span class="card-ex">Free printable name and letter tracing worksheets — dotted-outline Arabic letters and true Nastaliq Urdu, personalised with your child's name. No sign-up, no watermark.</span><span class="card-go">Make a sheet →</span></a>
 <a class="card" href="/look-alikes/"><span class="card-title">Look-alike kana drill</span><span class="card-ex"><span lang="ja">ぬ</span> vs <span lang="ja">め</span>, <span lang="ja">シ</span> vs <span lang="ja">ツ</span> — the pairs everyone confuses, drilled against each other with the tell explained.</span><span class="card-go">Drill the pairs →</span></a>
 </div></section>
-<section><h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>""", faq_ld(FAQS)+app_ld("KanaDojo","/"))
+<section><div class="ad-slot" data-slot="in-content"></div>
+<h2>Questions, answered honestly</h2>{faq_html(FAQS)}</section>""", faq_ld(FAQS)+app_ld("KanaDojo","/"))
 
 PAGES["sprint/index.html"]=page("Hiragana & Katakana Test — 60-Second Kana Quiz Online | KanaDojo",
  "Test yourself free online: how many hiragana and katakana can you read in 60 seconds? Pick a script, type each romaji, get your score and missed kana. No sign-up.",
